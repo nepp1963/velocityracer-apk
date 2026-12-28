@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.velocityvibe.velocityracer" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Velocity Racer</name>
+    <description>Full-speed RGB arcade combat racer by VelocityVibe Systems. Blast enemy craft, dodge plasma bolts, collect MULTI, SHIELD, and RAPID orbs across four planets (Solara, Cryon V, Pyros IV, Veridian), and defeat each level&apos;s Dreadnought boss.</description>
+    <author email="hello@velocityvibesystems.vercel.app" href="https://velocityvibesystems.vercel.app">VelocityVibe Systems</author>
+    <content src="index.html" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="Fullscreen" value="false" />
+    <preference name="android-targetSdkVersion" value="33" />
+    <preference name="SplashScreenBackgroundColor" value="#09090b" />
+    <icon src="res/icon.png" />
+</widget>

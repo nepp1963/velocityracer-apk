@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.velocityvibe.velocityracer"
+    android:versionCode="1"
+    android:versionName="1.0.0">
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="33" />
+
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Velocity Racer"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/AppTheme">
+
+        <meta-data
+            android:name="com.velocityvibe.builder"
+            android:value="VelocityVibe Systems (velocityvibesystems.vercel.app)" />
+        <meta-data
+            android:name="com.velocityvibe.app_description"
+            android:value="Full-speed RGB arcade combat racer by VelocityVibe Systems. Blast enemy craft, dodge plasma bolts, collect MULTI, SHIELD, and RAPID orbs across four planets (Solara, Cryon V, Pyros IV, Veridian), and defeat each level&apos;s Dreadnought boss." />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="Velocity Racer"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
