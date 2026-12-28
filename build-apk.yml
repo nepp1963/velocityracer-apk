@@ -14,11 +14,15 @@ jobs:
     name: Build VelocityRacer APK
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        shell: bash
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -31,8 +35,16 @@ jobs:
 
       - name: Verify Java installation
         run: |
+          echo "JAVA_HOME=$JAVA_HOME"
           java -version
           javac -version
+
+          JAVA_VERSION=$(javac -version 2>&1)
+
+          if [[ "$JAVA_VERSION" != javac\ 21* ]]; then
+            echo "ERROR: Java compiler is not version 21"
+            exit 1
+          fi
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -53,8 +65,50 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Configure Gradle to use Java 21
+        run: |
+          echo "Configuring Gradle Java environment"
+
+          echo "JAVA_HOME=$JAVA_HOME"
+
+          mkdir -p android
+
+          echo "org.gradle.java.home=$JAVA_HOME" >> android/gradle.properties
+
+          cd android
+
+          chmod +x gradlew
+
+          ./gradlew --stop
+
+          ./gradlew --version
+
       - name: Build Android Debug APK
         working-directory: android
         run: |
-          chmod +x gradlew
-          ./gradlew
+          echo "Building VelocityRacer APK"
+
+          java -version
+          javac -version
+
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK exists
+        run: |
+          APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+
+          if [ ! -f "$APK_PATH" ]; then
+            echo "ERROR: APK was not generated"
+            exit 1
+          fi
+
+          echo "APK successfully generated"
+          ls -lh "$APK_PATH"
+
+      - name: Upload VelocityRacer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VelocityRacer-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
